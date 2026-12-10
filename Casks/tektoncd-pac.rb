@@ -17,19 +17,19 @@ cask "tektoncd-pac" do
   binary bash_completion, target: "#{HOMEBREW_PREFIX}/etc/bash_completion.d/tkn-pac"
   binary fish_completion, target: "#{HOMEBREW_PREFIX}/share/fish/vendor_completions.d/tkn-pac.fish"
 
-  version "0.54.1"
+  version "0.55.0"
 
   on_macos do
-    sha256 "fb3c6822cb19ada52d092fb0092a54173df6e03e5ae5624fc2eb56871cc5a4c2"
+    sha256 "fbca815b49f41504edb32dd306ae1f5e5ea3566fdeb9c4b59e54856288148075"
     url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_darwin_all.zip"
   end
   on_linux do
     on_arm do
-      sha256 "ea833a6b3677c0ea0ed02875ed0eb8f7101152a63e4c6b130d2a322861537cf2"
+      sha256 "ea7569bc7eb0bcfcc4b467c54e706d3c99faf4fcbae19f92cc883068b137b7f5"
       url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "1e0bcd9cdece18eb2cf74b8118f4287818f6c29cb9d96cad9af75676da54f4e7"
+      sha256 "d30bec004469caba4c33f87cedfd45bdff11d7419c1355958ae34eb17254db62"
       url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_linux_x86_64.tar.gz"
     end
   end
