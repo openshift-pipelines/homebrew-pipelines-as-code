@@ -17,19 +17,19 @@ cask "tektoncd-pac" do
   binary bash_completion, target: "#{HOMEBREW_PREFIX}/etc/bash_completion.d/tkn-pac"
   binary fish_completion, target: "#{HOMEBREW_PREFIX}/share/fish/vendor_completions.d/tkn-pac.fish"
 
-  version "0.48.5"
+  version "0.50.4"
 
   on_macos do
-    sha256 "287a32ab0820f8ba0eec7bb167fea3bbe7b687eb64619520e4cdc0b36ccea2ed"
+    sha256 "71bcb993cdcf85ad8854499daf5d079324af6c84dbb361f0a894d225d7c3ee95"
     url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_darwin_all.zip"
   end
   on_linux do
     on_arm do
-      sha256 "9c5f851bb728f1d0fbdb24707fd65d0b623fe3e4815b118c34298c9dc6e7b412"
+      sha256 "9a4c7e0c27611233ac9649ccecec380b17689cce1f5ff7c6eeaa5711a90f8a78"
       url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "b4bed78e340708f245b1f48261e1ba3e8c1f706deefa91d0688b017034b6e63e"
+      sha256 "2815b86625b5ed4d1ca830e674139b1e6fe17e6a983283fd14f978ff22bb694c"
       url "https://github.com/tektoncd/pipelines-as-code/releases/download/v#{version}/tkn-pac_#{version}_linux_x86_64.tar.gz"
     end
   end
@@ -49,4 +49,9 @@ cask "tektoncd-pac" do
   binary "tkn-pac"
 
   zap :not_required
+
+  caveats <<~EOS
+    On first run, macOS may block the binary. To remove the quarantine attribute:
+      xattr -d com.apple.quarantine "$(brew --prefix)/bin/tkn-pac"
+  EOS
 end
